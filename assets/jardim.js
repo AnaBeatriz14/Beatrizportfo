@@ -1,5 +1,5 @@
 /* ============================================================
-   Portfólio · Ana Beatriz Bezerra
+   Portfólio · Beatriz Gomes
    Movimento do jardim: névoa líquida, orquídeas, pétalas,
    entradas ao rolar, menu do celular e filtro de projetos.
    ============================================================ */
@@ -281,6 +281,142 @@
   montarAtmosfera();
   pintarOrquideas();
   navegacao();
+
+  /* ---------- Contato: copia o e-mail com um clique ---------- */
+  function copiarEmail() {
+    var botao = document.querySelector(".copiar-email"), dica = document.getElementById("email-dica");
+    if (!botao) return;
+    var email = botao.getAttribute("data-email"), espera;
+    function copiarAntigo() {
+      var t = document.createElement("textarea"); t.value = email; t.setAttribute("readonly", "");
+      t.style.cssText = "position:fixed;opacity:0;top:0;left:0"; document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); return ok;
+    }
+    function feito() {
+      botao.classList.add("copiado"); if (dica) { dica.textContent = "e-mail copiado ✿"; dica.classList.add("oculta"); }
+      clearTimeout(espera); espera = setTimeout(function () { botao.classList.remove("copiado"); if (dica) { dica.textContent = "clique para copiar ✿"; dica.classList.remove("oculta"); } }, 2400);
+    }
+    botao.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(feito, function () { if (copiarAntigo()) feito(); else window.location.href = "mailto:" + email; });
+      } else if (copiarAntigo()) feito(); else window.location.href = "mailto:" + email;
+    });
+  }
+  copiarEmail();
+  /* ---------- Rastro de pólen e brilhos no cursor (só mouse, sem toque) ---------- */
+  function vagalume() {
+    if (!window.matchMedia) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var tela = document.createElement("canvas"); tela.className = "polen"; tela.setAttribute("aria-hidden", "true");
+    document.body.appendChild(tela);
+    var ctx = tela.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function ajustar() { tela.width = innerWidth * dpr; tela.height = innerHeight * dpr; tela.style.width = innerWidth + "px"; tela.style.height = innerHeight + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    ajustar(); window.addEventListener("resize", ajustar);
+    var ultimo = { x: -999, y: -999 }, graos = [], rodando = false, conta = 0;
+    var cores = ["246,214,140", "200,176,240", "244,190,210"];
+    document.addEventListener("mousemove", function (e) {
+      var dx = e.clientX - ultimo.x, dy = e.clientY - ultimo.y;
+      if (dx * dx + dy * dy < 260 || graos.length > 50) return;
+      ultimo.x = e.clientX; ultimo.y = e.clientY; conta++;
+      var brilho = conta % 11 === 0;
+      graos.push({ x: e.clientX + (Math.random() - .5) * 10, y: e.clientY + (Math.random() - .5) * 10,
+        vx: (Math.random() - .5) * .2, vy: -.08 - Math.random() * .22,
+        r: brilho ? 3.5 + Math.random() * 2 : .45 + Math.random() * .7,
+        gira: Math.random() * 6.283, vgira: (Math.random() - .5) * .02,
+        vida: 0, dura: brilho ? 110 : 80 + Math.random() * 60, brilho: brilho,
+        cor: brilho ? "196,160,240" : cores[(Math.random() * cores.length) | 0] });
+      if (!rodando) { rodando = true; requestAnimationFrame(quadro); }
+    }, { passive: true });
+    function estrela(g, a) {
+      var r = g.r * (0.6 + 0.4 * Math.sin(Math.PI * g.vida / g.dura)), f = r * 0.16;
+      ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(g.gira);
+      ctx.fillStyle = "rgba(" + g.cor + "," + a.toFixed(3) + ")";
+      ctx.shadowColor = "rgba(200,176,240," + (a * .8).toFixed(3) + ")"; ctx.shadowBlur = 6;
+      ctx.beginPath(); ctx.moveTo(0, -r); ctx.quadraticCurveTo(f, -f, r, 0); ctx.quadraticCurveTo(f, f, 0, r);
+      ctx.quadraticCurveTo(-f, f, -r, 0); ctx.quadraticCurveTo(-f, -f, 0, -r); ctx.fill(); ctx.restore();
+    }
+    function quadro() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (var i = graos.length - 1; i >= 0; i--) {
+        var g = graos[i]; g.vida++; g.x += g.vx; g.y += g.vy; g.vx *= .99; g.gira += g.vgira;
+        var t = g.vida / g.dura; if (t >= 1) { graos.splice(i, 1); continue; }
+        var a = Math.sin(Math.PI * Math.min(1, t * 1.5)) * (1 - t) * (g.brilho ? .8 : .7);
+        if (g.brilho) { estrela(g, a); continue; }
+        var grad = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r * 3);
+        grad.addColorStop(0, "rgba(" + g.cor + "," + a.toFixed(3) + ")"); grad.addColorStop(1, "rgba(" + g.cor + ",0)");
+        ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(g.x, g.y, g.r * 3, 0, 6.283); ctx.fill();
+      }
+      if (graos.length) requestAnimationFrame(quadro); else rodando = false;
+    }
+  }
+  vagalume();
+
+  /* ---------- Nome em pigmento: degradê contínuo + apelidos que se revezam ---------- */
+  function nomePigmento() {
+    var nome = document.querySelector(".nome-pigmento");
+    if (!nome) return;
+    var titulo = nome.closest(".titulo-flor"), joaninha = titulo && titulo.querySelector(".joaninha-pouso");
+    function alinhar() {
+      nome.querySelectorAll(".l").forEach(function (l) { l.style.setProperty("--x", l.offsetLeft + "px"); });
+    }
+    function medirLargura(texto) {
+      var m = document.createElement("span");
+      m.className = "nome-pigmento"; m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;width:auto;animation:none";
+      m.textContent = texto; nome.parentNode.appendChild(m);
+      var w = m.getBoundingClientRect().width; m.remove(); return w;
+    }
+    function preparar() {
+      nome.style.width = "";
+      nome.style.setProperty("--larg", Math.round(nome.offsetWidth * 2.2) + "px");
+      nome.style.width = nome.getBoundingClientRect().width + "px";
+      alinhar();
+    }
+    preparar();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(preparar);
+
+    var nomes = (nome.getAttribute("data-apelidos") || "").split("|").filter(Boolean);
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (nomes.length < 2 || calmo) return;
+    var atual = 0;
+
+    function letras(texto) {
+      var frag = document.createDocumentFragment(), i = 0;
+      texto.split(" ").forEach(function (palavra, k) {
+        if (k) frag.appendChild(document.createTextNode(" "));
+        var p = document.createElement("span"); p.className = "p";
+        palavra.split("").forEach(function (ch) {
+          var l = document.createElement("span"); l.className = "l nova"; l.style.setProperty("--i", i++); l.textContent = ch; p.appendChild(l);
+        });
+        frag.appendChild(p);
+      });
+      return frag;
+    }
+    function trocar() {
+      if (document.hidden) { setTimeout(trocar, 2000); return; }
+      atual = (atual + 1) % nomes.length;
+      var velhas = nome.querySelectorAll(".l");
+      velhas.forEach(function (l, i) {
+        l.style.setProperty("--dx", (0.4 + Math.random() * 0.9).toFixed(2) + "em");
+        l.style.setProperty("--dy", (-0.5 - Math.random() * 0.8).toFixed(2) + "em");
+        l.style.setProperty("--gira", Math.round(20 + Math.random() * 50) + "deg");
+        l.style.setProperty("--j", i);
+        l.classList.add("vai");
+      });
+      if (joaninha) joaninha.classList.add("voa");
+      var novaLarg = medirLargura(nomes[atual]);
+      setTimeout(function () { nome.style.width = novaLarg + "px"; }, 500);
+      setTimeout(function () {
+        nome.textContent = "";
+        nome.appendChild(letras(nomes[atual]));
+        alinhar();
+      }, 1500);
+      setTimeout(function () { if (joaninha) joaninha.classList.remove("voa"); }, 2300);
+      setTimeout(trocar, 1500 + 5200);
+    }
+    setTimeout(trocar, 7000);
+  }
+  nomePigmento();
   filtros();
   observarEntradas();
   // dispara as entradas da abertura depois do primeiro quadro

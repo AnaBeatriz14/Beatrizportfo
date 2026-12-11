@@ -1,5 +1,5 @@
 /* ============================================================
-   Portfólio · Ana Beatriz Bezerra
+   Portfólio · Beatriz Gomes
    Estética: jardim em névoa (pigmento pastel, orquídeas, vidro)
    Migrado do Framer em 2026-12-03. Este arquivo é a fonte principal.
    ============================================================ */
@@ -237,31 +237,59 @@ p, h1, h2, h3 { margin: 0; }
 .jardim-secao { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 @media (max-width: 809.98px) { .jardim-secao .orquidea { --escala: .6; } }
 
-/* ---------- Navegação ---------- */
+/* ---------- Navegação: pílula flutuante centralizada ---------- */
 .nav {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 255, 255, 0.35);
-  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
-  padding: 20px var(--lateral);
+  padding: 16px var(--lateral);
+  display: flex; justify-content: center;
+  pointer-events: none;
 }
 .nav-conteudo {
-  max-width: var(--largura); margin: 0 auto;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  pointer-events: auto; position: relative;
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 6px 6px 22px;
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  box-shadow: 0 10px 34px rgba(74, 43, 120, 0.12), inset 0 1px 0 rgba(255,255,255,.9);
 }
-.logo { font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; font-style: italic; font-weight: 400; font-size: 19px; line-height: 1.2; color: var(--tinta); }
-.nav-links { display: flex; gap: 28px; align-items: center; }
-.nav-links a { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--lavanda); transition: color .25s; }
-.nav-links a:hover, .nav-links a[aria-current="true"] { color: var(--tinta); }
+.logo { font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; font-style: italic; font-weight: 400; font-size: 18px; line-height: 1.2; color: var(--tinta); white-space: nowrap; padding-right: 14px; margin-right: 4px; border-right: 1px solid rgba(114, 71, 168, 0.18); }
+.nav-links { display: flex; gap: 4px; align-items: center; }
+.nav-links a {
+  font-family: var(--sans); font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: .01em;
+  color: var(--lavanda); padding: 11px 18px; border-radius: 999px; white-space: nowrap;
+  transition: color .25s, background-color .3s var(--suave), box-shadow .3s var(--suave);
+}
+.nav-links a:hover { color: var(--tinta); background: rgba(114, 71, 168, 0.08); }
+.nav-links a[aria-current="true"] {
+  color: var(--violeta-profunda);
+  background: linear-gradient(135deg, rgba(226, 212, 250, 0.75), rgba(250, 226, 240, 0.6));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.95), 0 4px 14px rgba(114, 71, 168, 0.12);
+}
+.nav-links a.nav-cta {
+  margin-left: 6px; color: var(--violeta-profunda);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(236, 222, 252, 0.7));
+  box-shadow: inset 0 0 0 1px rgba(114, 71, 168, 0.28), 0 4px 14px rgba(114, 71, 168, 0.10);
+}
+.nav-links a.nav-cta:hover, .nav-links a.nav-cta[aria-current="true"] {
+  color: var(--violeta-profunda);
+  background: linear-gradient(135deg, rgba(226, 212, 250, 0.9), rgba(250, 226, 240, 0.8));
+  box-shadow: inset 0 0 0 1px rgba(114, 71, 168, 0.4), 0 6px 18px rgba(114, 71, 168, 0.16);
+}
 .menu-botao { display: none; }
 
 @media (max-width: 809.98px) {
-  .nav { padding: 16px var(--lateral); }
+  .nav { padding: 12px var(--lateral); }
+  .nav-conteudo { width: 100%; justify-content: space-between; padding: 6px 6px 6px 18px; }
+  .logo { border-right: 0; padding-right: 0; margin-right: 0; }
   .menu-botao {
     display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--tinta); background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.8);
-    border-radius: 999px; padding: 8px 14px; cursor: pointer;
+    color: var(--violeta-profunda); border: 0;
+    background: linear-gradient(135deg, rgba(226, 212, 250, 0.75), rgba(250, 226, 240, 0.6));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.95), 0 4px 14px rgba(114, 71, 168, 0.12);
+    border-radius: 999px; padding: 11px 16px; cursor: pointer;
   }
   .menu-botao .tracos { width: 14px; height: 8px; position: relative; }
   .menu-botao .tracos::before, .menu-botao .tracos::after {
@@ -273,19 +301,136 @@ p, h1, h2, h3 { margin: 0; }
   .nav.aberta .menu-botao .tracos::before { top: 3.25px; transform: rotate(45deg); }
   .nav.aberta .menu-botao .tracos::after { top: 3.25px; transform: rotate(-45deg); }
   .nav-links {
-    position: absolute; left: 12px; right: 12px; top: calc(100% + 8px);
-    flex-direction: column; align-items: stretch; gap: 0;
+    position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+    flex-direction: column; align-items: stretch; gap: 4px;
     background: rgba(252, 249, 243, 0.97);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-    border: 1px solid rgba(255,255,255,.85); border-radius: 20px; padding: 8px;
+    border: 1px solid rgba(255,255,255,.85); border-radius: 24px; padding: 8px;
     box-shadow: var(--sombra-vidro);
     opacity: 0; transform: translateY(-8px); pointer-events: none;
     transition: opacity .3s var(--suave), transform .3s var(--suave);
   }
   .nav.aberta .nav-links { opacity: 1; transform: none; pointer-events: auto; }
-  .nav-links a { padding: 14px 16px; border-radius: 12px; }
-  .nav-links a:hover { background: rgba(114,71,168,.06); }
+  .nav-links a { padding: 15px 18px; font-size: 15px; }
+  .nav-links a.nav-cta { margin-left: 0; text-align: center; }
 }
+
+/* ---------- Transição entre seções: onda de pigmento ---------- */
+.transicao {
+  position: relative; z-index: 1; pointer-events: none;
+  height: 220px; margin: -110px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+.transicao svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: blur(9px) saturate(1.1); }
+.transicao .faixa { fill: none; stroke-linecap: round; mix-blend-mode: multiply; }
+.transicao .camada { opacity: 0; transform: translateY(18px); transition: opacity 1.6s var(--suave), transform 1.8s var(--suave); }
+.transicao .camada:nth-child(2) { transition-delay: .15s; }
+.transicao .camada:nth-child(3) { transition-delay: .3s; }
+.transicao .camada:nth-child(4) { transition-delay: .45s; }
+.transicao.visivel .camada { opacity: 1; transform: none; }
+.transicao .corre { animation: onda-corre var(--v, 30s) linear infinite; will-change: transform; }
+.transicao .camada:nth-child(even) .corre { animation-direction: reverse; }
+.transicao .sobe { animation: onda-sobe var(--r, 7s) cubic-bezier(.45, 0, .55, 1) infinite alternate; will-change: transform; }
+@keyframes onda-corre { from { transform: translateX(0); } to { transform: translateX(-720px); } }
+@keyframes onda-sobe { from { transform: translateY(-3px) scaleY(.97); } to { transform: translateY(3px) scaleY(1.03); } }
+/* joaninha pousada na onda */
+.joaninha { position: absolute; left: var(--jx, 64%); top: var(--jy, 38%); width: 22px; height: 22px; z-index: 2;
+  opacity: 0; transition: opacity 1s var(--suave) 1.2s; filter: drop-shadow(0 2px 3px rgba(120, 40, 40, .18)); }
+.transicao.visivel .joaninha { opacity: .92; }
+.joaninha svg { width: 100%; height: 100%; filter: none; position: static; overflow: visible; animation: joaninha-anda var(--jv, 26s) cubic-bezier(.45, 0, .55, 1) var(--jd, 0s) infinite alternate; }
+.joaninha.volta svg { animation-direction: alternate-reverse; }
+@keyframes joaninha-anda {
+  0% { transform: translate(0, 0) rotate(82deg); }
+  25% { transform: translate(24px, -3px) rotate(92deg); }
+  50% { transform: translate(48px, -1px) rotate(86deg); }
+  75% { transform: translate(72px, 2px) rotate(94deg); }
+  100% { transform: translate(96px, 0) rotate(88deg); }
+}
+@media (max-width: 809.98px) { .transicao { height: 150px; margin: -75px 0; } .transicao svg { filter: blur(6px) saturate(1.1); } .joaninha { width: 18px; height: 18px; left: 58%; } }
+@media (prefers-reduced-motion: reduce) {
+  .transicao .corre, .transicao .sobe, .joaninha svg { animation: none !important; }
+  .transicao .camada, .joaninha { transition: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+/* Véu suave: seções alternadas ganham uma faixa de névoa clara, com bordas que se dissolvem */
+.secao.veu::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: rgba(255, 252, 250, 0.5);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%);
+}
+/* ---------- Título da abertura: letras que desabrocham + nome em pigmento + joaninha ---------- */
+.titulo-flor { position: relative; }
+.titulo-flor .p { display: inline-block; white-space: nowrap; }
+.titulo-flor .l {
+  display: inline-block; opacity: 0; filter: blur(12px);
+  transform: translateY(.4em) rotate(-10deg) scale(.55); transform-origin: 50% 85%;
+}
+.carregado .titulo-flor .l { animation: letra-desabrocha 1.6s cubic-bezier(.22, .9, .25, 1) forwards; animation-delay: calc(.35s + var(--i) * 60ms); }
+@keyframes letra-desabrocha {
+  55% { opacity: 1; filter: blur(2px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+/* nome pintado com pigmento que escorre devagar (um degradê contínuo atravessando as letras) */
+@property --desloca { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.nome-pigmento { position: relative; --larg: 900px; animation: pigmento-escorre 22s linear infinite; }
+.nome-pigmento .l {
+  background-image: linear-gradient(100deg, #6A3FA0 0%, #A2569F 20%, #C8705F 38%, #8A5FC8 58%, #B5608F 78%, #6A3FA0 100%);
+  background-size: var(--larg) 100%; background-repeat: repeat-x;
+  background-position: calc(var(--desloca) - var(--x, 0px)) 50%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-bottom: .08em; margin-bottom: -.08em;
+}
+@keyframes pigmento-escorre { from { --desloca: 0px; } to { --desloca: calc(var(--larg) * -1); } }
+/* apelidos: o nome se desfaz como pétalas ao vento e o próximo desabrocha no lugar */
+.nome-pigmento { display: inline-block; white-space: nowrap; vertical-align: baseline; transition: width 1.6s cubic-bezier(.45, 0, .2, 1); }
+.titulo-flor .l.nova { animation: letra-desabrocha 1.7s cubic-bezier(.22, .9, .25, 1) forwards; animation-delay: calc(var(--i) * 70ms); }
+.titulo-flor .l.vai { opacity: 1; filter: none; transform: none; animation: letra-voa 1.3s cubic-bezier(.4, 0, .6, 1) forwards; animation-delay: calc(var(--j) * 45ms); }
+@keyframes letra-voa {
+  from { opacity: 1; filter: blur(0); transform: none; }
+  to { opacity: 0; filter: blur(9px); transform: translate(var(--dx, .8em), var(--dy, -.8em)) rotate(var(--gira, 40deg)) scale(.5); }
+}
+.joaninha-pouso { transition: right 1.6s cubic-bezier(.45, 0, .2, 1); }
+.joaninha-pouso svg { transition: transform 1.2s cubic-bezier(.3, .7, .2, 1); }
+.joaninha-pouso.voa svg { animation: none; transform: translate(10px, -22px) rotate(-30deg) scale(.9); }
+/* joaninha que pousa no fim do nome */
+.joaninha-pouso {
+  position: absolute; width: 22px; height: 22px; right: -6px; top: -4px;
+  opacity: 0; pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(120, 40, 40, .2));
+}
+.carregado .joaninha-pouso { animation: joaninha-pousa 2.6s cubic-bezier(.3, .7, .2, 1) 2.2s forwards; }
+.joaninha-pouso svg { width: 100%; height: 100%; display: block; animation: joaninha-respira 5s ease-in-out 5s infinite alternate; }
+@keyframes joaninha-pousa {
+  0% { opacity: 0; transform: translate(140px, -120px) rotate(-60deg) scale(.6); }
+  20% { opacity: 1; }
+  55% { transform: translate(40px, -60px) rotate(30deg) scale(.9); }
+  80% { transform: translate(-4px, 6px) rotate(150deg) scale(1.02); }
+  to { opacity: 1; transform: translate(0, 0) rotate(160deg) scale(1); }
+}
+@keyframes joaninha-respira { from { transform: rotate(0); } to { transform: rotate(-14deg) translateY(-1px); } }
+@media (max-width: 809.98px) { .joaninha-pouso { width: 16px; height: 16px; right: -4px; top: -2px; } }
+@media (prefers-reduced-motion: reduce) {
+  .titulo-flor .l { opacity: 1 !important; filter: none !important; transform: none !important; animation: none !important; }
+  .nome-pigmento, .joaninha-pouso svg { animation: none !important; }
+  .nome-pigmento { transition: none !important; }
+  .joaninha-pouso { opacity: 1 !important; animation: none !important; }
+}
+
+/* ---------- Rastro de pólen no cursor (só mouse, sem toque) ---------- */
+.polen { position: fixed; inset: 0; z-index: 199; pointer-events: none; }
+
+/* ---------- Contato: e-mail que se copia com um clique ---------- */
+.chip.copiar-email { position: relative; cursor: pointer; text-transform: none; letter-spacing: .04em; }
+.copiar-email .email-texto, .copiar-email .email-ok { transition: opacity .45s ease, transform .45s cubic-bezier(.3, .7, .2, 1), filter .45s ease; }
+.copiar-email .email-ok { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(6px); filter: blur(3px); color: var(--violeta-profunda); }
+.copiar-email.copiado { background: linear-gradient(135deg, rgba(226, 212, 250, 0.8), rgba(250, 226, 240, 0.65)); border-color: rgba(255,255,255,.95); }
+.copiar-email.copiado .email-texto { opacity: 0; transform: translateY(-6px); filter: blur(3px); }
+.copiar-email.copiado .email-ok { opacity: 1; transform: none; filter: none; }
+.email-dica { margin-top: -28px; align-self: center; font-size: 13px; color: var(--lavanda); text-align: center; opacity: 0; transform: translateY(-4px); transition: opacity .4s ease, transform .4s ease; pointer-events: none; }
+.conteudo:has(.copiar-email:hover) .email-dica, .conteudo:has(.copiar-email:focus-visible) .email-dica { opacity: .85; transform: none; }
+.conteudo .email-dica.oculta { opacity: 0 !important; }
 
 /* ---------- Estrutura das seções ---------- */
 main, footer { position: relative; z-index: 1; }
@@ -365,6 +510,10 @@ button.chip:hover, a.chip:hover { border-color: rgba(114,71,168,.45); color: var
   display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center;
 }
 .apresentacao .nome { display: flex; flex-direction: column; gap: 8px; }
+.apresentacao .nome .display {
+  font-family: "Playfair Display", Georgia, serif; font-variation-settings: normal;
+  font-weight: 400; letter-spacing: -0.01em;
+}
 .apresentacao .corpo { max-width: 580px; }
 
 @media (max-width: 1199.98px) { .abertura { padding: 120px var(--lateral) 96px; } .abertura .orquidea { --escala: .8; } }
@@ -435,10 +584,69 @@ button.chip:hover, a.chip:hover { border-color: rgba(114,71,168,.45); color: var
 .bio { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .bio .chips { padding-top: 8px; }
 
+/* ---------- Por onde passei: experiência em duas colunas, com selos de marca ---------- */
+.experiencias { list-style: none; margin: 0; padding: 0; }
+.linha-tempo .experiencia {
+  display: grid; grid-template-columns: 280px 1fr; gap: 56px;
+  padding: 36px 0; border-top: 1px solid var(--linho);
+}
+.linha-tempo .experiencia:first-child { border-top: 0; padding-top: 8px; }
+.exp-lado { display: flex; flex-direction: column; gap: 6px; }
+.exp-quando { display: flex; align-items: center; gap: 10px; color: var(--lavanda); }
+.selo-atual {
+  font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .02em; text-transform: none;
+  color: var(--violeta-profunda); padding: 4px 10px; border-radius: 999px;
+  background: linear-gradient(135deg, rgba(226, 212, 250, 0.8), rgba(250, 226, 240, 0.65));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.95);
+}
+.exp-empresa { font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 400; font-size: 25px; line-height: 1.2; color: var(--tinta); margin-top: 4px; }
+.exp-cargo { font-family: var(--sans); font-weight: 500; font-size: 17px; line-height: 1.3; color: var(--violeta); }
+.exp-antes { font-size: 14px; line-height: 1.5; color: var(--lavanda); }
+.exp-antes span { display: block; }
+.marcas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.marca {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.95), 0 4px 14px rgba(114, 71, 168, 0.08);
+  color: #5E5270; white-space: nowrap; line-height: 1;
+}
+/* cada selo é escrito em letras, no espírito da marca, sem copiar o logotipo */
+.marca-digio { font-family: var(--sans); font-weight: 500; font-size: 19px; letter-spacing: -0.01em; text-transform: lowercase; }
+.marca-uber { font-family: var(--sans); font-weight: 500; font-size: 17px; letter-spacing: -0.01em; }
+.marca-uber span { font-weight: 300; margin-left: 3px; }
+.marca-logo { height: 40px; padding: 0 16px; }
+.marca-logo img { display: block; width: auto; opacity: .9; }
+.marca-modal { font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.marca-modalmais { font-family: var(--sans); font-weight: 400; font-size: 17px; letter-spacing: -0.01em; }
+.marca-modalmais b { font-weight: 600; }
+.marca-xp { font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+.marca-xp small { font-weight: 400; font-size: 13px; margin-right: 4px; opacity: .8; }
+.exp-texto { display: flex; flex-direction: column; gap: 16px; padding-top: 2px; }
+.exp-texto p { margin: 0; }
+@media (max-width: 809.98px) {
+  .linha-tempo .experiencia { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
+}
+
+/* ---------- Onde estudei: lista vertical com emblemas em traço ---------- */
+.formacoes { list-style: none; margin: 0; padding: 0; }
+.linha-tempo .formacao { display: flex; flex-direction: column; gap: 6px; padding: 28px 0; border-top: 0; border-bottom: 1px solid var(--linho); }
+.linha-tempo .formacao:first-child { padding-top: 8px; }
+.emblema { width: 34px; height: 34px; margin-bottom: 6px; color: var(--violeta); }
+.emblema svg { width: 100%; height: 100%; overflow: visible; }
+.emblema .traco { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.emblema .folhinha { fill: rgba(91, 122, 94, 0.18); stroke: var(--salvia); stroke-width: 1; }
+.emblema .petalinha { fill: rgba(233, 217, 251, 0.9); stroke: currentColor; stroke-width: .9; }
+.emblema.emblema-logo { width: auto; height: auto; margin-bottom: 10px; }
+.emblema-logo img { display: block; width: auto; opacity: .9; }
+.formacao .exp-quando { margin-top: 2px; }
+.formacao-curso { font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 400; font-size: 22px; line-height: 1.25; color: var(--tinta); }
+.formacao-onde { font-size: 15px; line-height: 1.5; color: var(--lavanda); }
+
 .linha-tempo { display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 90px; }
 .linha-tempo ol { list-style: none; margin: 0; padding: 0; }
 .linha-tempo li { display: flex; gap: 32px; padding: 24px 0; border-top: 1px solid var(--linho); }
-.linha-tempo li .quando { flex: none; width: 180px; color: var(--lavanda); padding-top: 4px; }
+.linha-tempo li .quando { flex: none; width: 304px; color: var(--lavanda); padding-top: 4px; }
 .linha-tempo li .oque { display: flex; flex-direction: column; gap: 6px; }
 .linha-tempo li .onde { color: var(--violeta); }
 
